@@ -96,7 +96,7 @@ Prefer:
 * Low coupling
 * High cohesion
 
-Code should be written for future maintainers, not merely for current execution.
+Code should be written for future maintainers, not merely for current execution, with excellent commenting.
 
 ---
 
