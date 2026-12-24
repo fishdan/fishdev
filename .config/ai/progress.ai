@@ -1,5 +1,24 @@
 # Progress Log
 
+## 2026-12-24 — Agent-neutral Chrome DevTools MCP (0.006/T001–T007)
+
+- Added `.config/ai/mcp.json` plus Bash and PowerShell launchers that start pinned `chrome-devtools-mcp@1.17.0` and attach to an existing Chrome debugger. The default URL is `http://127.0.0.1:9222`; `FISHDEV_CHROME_DEBUG_URL` can point at a browser running elsewhere. No vendor MCP directory was added.
+- Documented Chrome debugger startup, MCP registration, and the official MCP links in the README and in shipped `docs/chrome-devtools-mcp.md`. `start.ai` now assesses whether a Chrome debugger might help and asks before starting one.
+- Shipped the new files and bumped the unpublished release ID to `v0.5.1`. Digests were regenerated. The `v0.5.1` tag is not cut in this change; until it is pushed, the README install command cannot download that release.
+- Validation: `python3 -m unittest discover -s tests -q` passed (38 tests); `bash -n .config/ai/tools/chrome-devtools-mcp.sh` passed; `npx -y chrome-devtools-mcp@1.17.0 --help` succeeded and listed `--browserUrl`; `python3 .config/ai/tools/release.py check` reported `v0.5.1` current; `python3 .config/ai/tools/fishdev.py verify` passed. Native Windows launcher execution was not run here.
+
+## 2026-12-24 — Monthly vulnerability audit (0.001)
+
+- Stack: Bash installer, Markdown workflow documents, Python 3.11 standard-library tools (`fishdev.py`, `release.py`), SpecKit templates/scripts, and pinned third-party downloads. No application package or lockfile exists; the `.specify/integrations/*.manifest.json` files list integration files rather than dependencies.
+- Commands: `git ls-files '*lock*' '*manifest*' 'package.json' 'pom.xml' 'build.gradle*' 'requirements*.txt' 'pyproject.toml' 'Cargo.toml' 'go.mod'`; `rg -n 'curl|wget|uv tool|pip install|npm install|apt |git\+' install.sh README.md fishdev-init.md .specify/scripts/bash .specify/integration.json docs/windows-vscode-powershell.md`; `bash -n install.sh`; `python3 .config/ai/tools/release.py check`; `python3 .config/ai/tools/fishdev.py check`; `python3 .config/ai/tools/fishdev.py verify`. Pin review used GitHub releases and security advisories for uv, SpecKit, `actions/checkout`, and `actions/setup-python`, plus PyPI metadata for `specify-cli`.
+- Pin review (`release.py check` reported `Release v0.5.0: current`; every pin was `REVIEW DUE` at 38 days):
+  - uv 0.13.7 is affected by GHSA-vjvj-3m3f-fgmm (ZIP payload obfuscation via conflicting compressed sizes; last affected 0.13.9; fixed in 0.13.10). GitHub rates the advisory Low; NVD/OSV record CVE-2026-149508 as High (CVSS 8.6 / 8.8). Exploitation requires installing an attacker-controlled distribution. FishDev installs a digest-checked SpecKit wheel, but uv still resolves SpecKit's unpinned transitive dependencies from PyPI. Latest 0.13 line is 0.13.17 (2026-12-16). uv 0.14.0 (2026-12-17) is a breaking release. Local PATH uv is 0.9.18, which is also in the affected range; the installer keeps an existing uv at 0.4.0 or newer.
+  - specify-cli 1.3.3 remains published and unyanked. Latest is 1.5.1 (2026-12-15). github/spec-kit has no published security advisories. PyPI lists no vulnerabilities for 1.5.1.
+  - actions/checkout v7.0.1 (`3d3c42e5aac5ba805825da76410c181273ba90b1`) is still the latest v7 release.
+  - actions/setup-python v7.1.0 (`6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`) is still the latest v7 release.
+- Result: no application dependencies to scan. The uv pin is stale and affected by GHSA-vjvj-3m3f-fgmm. Pins were not updated in this session because `start.ai` and `docs/release-integrity.md` require a spec task, digest review, and a new release ID. specify-cli 1.3.3 is behind current upstream with no published advisory.
+- Validation: `bash -n install.sh` passed; `git diff --check` passed; `fishdev.py check` passed; `fishdev.py verify` passed. Follow-up: create a spec to refresh vulnerable and stale pins, starting with uv.
+
 ## 2026-11-16 — First release v0.5.0 (0.005/T013)
 
 - Hosted CI on PR #3 passed with the SHA-pinned `actions/checkout` v7.0.1 and `actions/setup-python` v7.1.0, including the new `release` drift check and tests. The human merged PR #3 (4753048).

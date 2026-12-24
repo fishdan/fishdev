@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "release": "v0.5.0",
-  "source": "https://raw.githubusercontent.com/fishdan/fishdev/v0.5.0",
+  "release": "v0.5.1",
+  "source": "https://raw.githubusercontent.com/fishdan/fishdev/v0.5.1",
   "files": [
     {
       "path": "start.ai",
-      "sha256": "f9cf8f94bf83ae558d5decbea4825ee331cc74722f281a16ae9fec4d41417c78"
+      "sha256": "21f39db35660965a975d9df8aa47f468ec74ac995d87e46fd4c7468e7bb39d83"
     },
     {
       "path": "fishdev-init.md",
-      "sha256": "1203bf823ef1f03fb6aa3adbb14798dd7603520a232c30dfbb00bb2fc0ee3c0f"
+      "sha256": "1fd5662c127adc54676206de76ffbaac951b9a09d1e427cbf33d4b4c9f449ccc"
     },
     {
       "path": ".config/ai/defaults/constitution.md",
@@ -28,8 +28,24 @@
       "sha256": "1f8e9016627a09a2485ebd05d78e17a7b8b3b98eeb9505c7054a0c8033f6cefa"
     },
     {
+      "path": ".config/ai/mcp.json",
+      "sha256": "b2a1244a70552278fee6b86580d05a3239e57936d99574fad076a75e8ea2cb67"
+    },
+    {
+      "path": ".config/ai/tools/chrome-devtools-mcp.sh",
+      "sha256": "98e16a6eccb820808bfebeaa4ac4f3851e63bd4a98c42e403e1d8ae3768d72dc"
+    },
+    {
+      "path": ".config/ai/tools/chrome-devtools-mcp.ps1",
+      "sha256": "a5f1002539a51dfdc1f444bfdfa3510f314247ed848858ffe990d5412f4e3086"
+    },
+    {
       "path": "docs/verification-and-learning.md",
       "sha256": "5f134dc610987e9d48081af84f80b2ba2973e92f2985b4e6884162e6eb804394"
+    },
+    {
+      "path": "docs/chrome-devtools-mcp.md",
+      "sha256": "d8fa6671566d7ba60d75e941b6a97fa4c359c9ee2600082fc1ad2ed6808eec01"
     }
   ]
 }

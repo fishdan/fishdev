@@ -41,7 +41,8 @@ At the start of every session, you must complete the following steps before begi
 7. Determine the technology stack.
 8. Verify constitution availability (read and honor `.specify/memory/constitution.md`).
 9. Review active specifications (e.g., `spec.md`, `plan.md`, `tasks.md`).
-10. Recommend next work.
+10. Assess whether a Chrome debugger might be helpful. A debugger is useful when the work involves a web UI, browser verification, frontend layout, live page inspection, network or console debugging, or an existing Chrome session. If it might help, ask the human whether to start one and wait for the answer. If it is not useful, do not ask. Do not start Chrome, open a remote-debugging port, or connect Chrome DevTools MCP until the human agrees. Setup instructions are in `docs/chrome-devtools-mcp.md`. The vendor-neutral MCP definition is `.config/ai/mcp.json`.
+11. Recommend next work.
 
 MONTHLY SECURITY AUDIT
 
@@ -107,6 +108,8 @@ If work stops before completion, update `.config/ai/handoff.ai`. Include current
 
 MCP servers may be used for task management, documentation, repository inspection, testing, and deployment assistance. However, MCP does not override human instructions, the constitution, specifications, or this `start.ai` document.
 
+Chrome DevTools MCP is defined in `.config/ai/mcp.json` so any MCP-capable agent can attach to a Chrome browser that is already running. Read `docs/chrome-devtools-mcp.md` for debugger startup and connection details. Assess whether that debugger might help, and ask the human before starting one.
+
 ---
 
 # Session Startup Response
@@ -135,6 +138,9 @@ Progress:
 
 Handoff:
 <summary or none>
+
+Chrome debugger:
+<helpful / not needed> — <asked / not asked / not applicable>
 
 Recommended Next Task:
 <task identifier and description>

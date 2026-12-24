@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "bash",
+      "args": [".config/ai/tools/chrome-devtools-mcp.sh"]
+    }
+  }
+}
