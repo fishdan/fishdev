@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "release": "v0.5.0",
+  "release": "v0.5.1",
   "source": "https://raw.githubusercontent.com/fishdan/fishdev",
   "files": [
     "start.ai",
@@ -9,7 +9,11 @@
     ".config/ai/defaults/verification.json",
     ".config/ai/defaults/rules.json",
     ".config/ai/tools/fishdev.py",
-    "docs/verification-and-learning.md"
+    ".config/ai/mcp.json",
+    ".config/ai/tools/chrome-devtools-mcp.sh",
+    ".config/ai/tools/chrome-devtools-mcp.ps1",
+    "docs/verification-and-learning.md",
+    "docs/chrome-devtools-mcp.md"
   ],
   "generated": [
     "fishdev-init.md",

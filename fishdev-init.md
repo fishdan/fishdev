@@ -39,6 +39,9 @@ GEMINI.md
       rules.json
     tools/
       fishdev.py
+      chrome-devtools-mcp.sh
+      chrome-devtools-mcp.ps1
+    mcp.json
     verification.json
     rules.json
 ```
